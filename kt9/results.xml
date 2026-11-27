@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="13" time="1.126" timestamp="2026-11-24T23:48:14.617597+01:00" hostname="DESKTOP-95US8BL"><testcase classname="tests.test_app" name="test_register" time="0.005" /><testcase classname="tests.test_app" name="test_login" time="0.004" /><testcase classname="tests.test_app" name="test_get_profile" time="0.004" /><testcase classname="tests.test_app" name="test_update_profile" time="0.005" /><testcase classname="tests.test_app" name="test_register_same_username_twice_returns_409" time="0.005" /><testcase classname="tests.test_app" name="test_register_with_wrong_data_returns_422" time="0.009" /><testcase classname="tests.test_app" name="test_login_with_wrong_password_returns_401" time="0.004" /><testcase classname="tests.test_app" name="test_login_unknown_user_returns_401" time="0.002" /><testcase classname="tests.test_app" name="test_profile_without_token_returns_401" time="0.003" /><testcase classname="tests.test_app" name="test_update_profile_with_wrong_email_returns_422" time="0.003" /><testcase classname="tests.test_app" name="test_password_is_not_shown_in_profile" time="0.003" /><testcase classname="tests.test_app" name="test_user_sees_only_own_profile" time="0.004" /><testcase classname="tests.test_app" name="test_register_same_email_twice_returns_409" time="0.004"><failure message="assert 201 == 409&#10; +  where 201 = &lt;Response [201 Created]&gt;.status_code">event_loop = &lt;ProactorEventLoop running=False closed=False debug=False&gt;
+
+    @pytest.mark.asyncio
+    async def test_register_same_email_twice_returns_409(event_loop):
+        async with make_client() as client:
+            user = await register_user(client)
+            other_user = make_user_data()
+            other_user["email"] = user["email"]
+    
+            response = await client.post("/register", json=other_user)
+    
+&gt;           assert response.status_code == 409
+E           assert 201 == 409
+E            +  where 201 = &lt;Response [201 Created]&gt;.status_code
+
+tests\test_app.py:189: AssertionError</failure></testcase></testsuite></testsuites>
